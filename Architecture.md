@@ -25,5 +25,35 @@ Libraries and Tools
 * FlutterFlow: The primary tool for creating the frontend of the app, offering a drag-and-drop interface for assembling pages and widgets without needing extensive code.
 
 * Flutter SDK: Although FlutterFlow generates the initial code, Flutter SDK is used for custom components and fine-tuning performance when necessary.
-## backend Architecture
+
+## Backend Architecture
+The backend of GreenWay leverages Firebase tools, including Firestore for storing user credentials and related data, Firebase Authentication for verifying user credentials and facilitating sign-ins, and Firebase Analytics for collecting insights on app performance and user behavior.
+
+### Key components
+* Firebase
+* Firestore NoSQL databse
+* Firebase Authentication
+* Firebase Analytics
+
+### User authentication and account creation
+* Purpose: Facilitates user sign in and account creation.
+* Tool: Firebase Authentication, Firestore.
+* Firebase Authentication: Verify user identity and direct user to the main page of the app.
+    * Methods: Email and password.
+* Firestore: Store user credentials and relevant information to create new user account
+    * Key elements
+        * Email: User email.
+        * User name: Name of the user.
+        * Photo URL: Photo URL of the image that user uploaded.
+        * UID: User ID.
+        * Account creation time: Time of account creation.
+        * Satisfaction rating: User rating of the app.
+        * Recommendation rating: User rating on how likely they will recommend the app to their friend.
+
+### Firebase Analytics
+* Record user activities.
+* Record active users 
+* Record user retention rate
+* Record golden path completion rate
+* Measure buttons press in pages and provide insights. 
 
