@@ -1,59 +1,75 @@
+# Architecture Documentation
+
 ## Purpose
-Detail the structure and components of the app, both frontend and backend.
+This document provides a comprehensive overview of the architecture of the GreenWay app, detailing both the frontend and backend components. It highlights the structure, major components, libraries, and tools used to ensure the app delivers a seamless and efficient user experience. Additionally, it explains how these components interact with each other.
 
-## Architecture Diagram:
+## Architecture Diagram
+The following diagram illustrates the architecture of the GreenWay app, showing the interaction between the frontend and backend components.
 
-This diagram demonstrates the structure of the GreenWay app when correctly functioning.
-![demonstration](https://github.com/user-attachments/assets/0440b4cb-38be-4484-b1e7-4846e89dd92b)
+![Architecture Diagram](https://github.com/user-attachments/assets/7b2bf128-6a2b-4d14-96da-a6b788690584)
 
 ## Frontend Architecture
-The frontend of GreenWay is built primarily using FlutterFlow, a visual development tool that simplifies the creation of UI components and app pages. The architecture is designed to ensure modularity, maintainability, and ease of collaboration among team members.
+The frontend of the GreenWay app is built using **FlutterFlow**, a visual development platform that simplifies the creation of UI components and app pages. This architecture is designed for modularity, scalability, and ease of collaboration among the development team.
 
-Major Components
-Pages: Each page in the app corresponds to a distinct screen or view. Pages in FlutterFlow are composed of various widgets and layouts to define the user interface and interactivity.
+### Major Components
+- **Pages**: Pages represent distinct screens or views within the app. Each page is composed of various widgets and layouts that define the user interface and interactivity.
 
-Widgets: FlutterFlow relies on a set of core widgets to build the app's interface:
+- **Widgets**: FlutterFlow provides a set of core widgets to build the app’s interface. Key widgets include:
+  - **Button Widget**: Used for user interactions such as submitting forms or navigating between pages.
+  - **TextField Widget**: Allows users to input text, such as for login, registration, or data entry forms.
+  - **ListView Widget**: Displays a scrollable list of items, ideal for presenting data like user-generated content or app resources.
 
-* Button Widget: Used for user interactions, such as submitting forms or navigating between pages.
-* TextField Widget: Enables users to input text, such as for login, registration, or data entry forms.
-* ListView Widget: Displays a scrollable list of items, ideal for displaying data such as user-generated content or app resources.
+- **UI Design**: The visual design of the app is initially created using **Figma**, ensuring that the UI aligns with the app's brand and user experience goals. Once the designs are approved, they are implemented in **FlutterFlow**, where they are connected to the app’s functionality.
 
-UI Design: The visual design for each widget and page is initially created in Figma to ensure consistency and alignment with the app’s brand and user experience goals. Once the designs are approved by the team, they are implemented in FlutterFlow, where they are connected to the underlying functionality.
+### Libraries and Tools
+- **FlutterFlow**: The primary tool for developing the frontend, offering a drag-and-drop interface for building pages and widgets.
+- **Figma**: Used for designing and prototyping the UI before it is implemented in FlutterFlow.
 
-Libraries and Tools
-
-* FlutterFlow: The primary tool for creating the frontend of the app, offering a drag-and-drop interface for assembling pages and widgets without needing extensive code.
-
-* Flutter SDK: Although FlutterFlow generates the initial code, Flutter SDK is used for custom components and fine-tuning performance when necessary.
+### Interaction with Backend
+The frontend communicates with the backend via API calls, sending and receiving data from Firebase services like **Firestore** and **Firebase Authentication**. For example, when a user logs in, the frontend interacts with Firebase Authentication to verify credentials and authenticate the user.
 
 ## Backend Architecture
-The backend of GreenWay leverages Firebase tools, including Firestore for storing user credentials and related data, Firebase Authentication for verifying user credentials and facilitating sign-ins, and Firebase Analytics for collecting insights on app performance and user behavior.
+The backend of the GreenWay app leverages **Firebase** for key functionalities such as user authentication, data storage, and app analytics. Firebase tools used in the backend include **Firestore (NoSQL database)**, **Firebase Authentication**, and **Firebase Analytics**.
 
-### Key components
-* Firebase
-* Firestore NoSQL databse
-* Firebase Authentication
-* Firebase Analytics
+### Key Components
+- **Firebase**: The core platform for backend services, providing tools to manage user authentication, data storage, and analytics.
+- **Firestore**: A NoSQL database that stores user data, app-related information, and various other content related to the app.
+- **Firebase Authentication**: Handles user sign-ins, account creation, and identity verification.
+- **Firebase Analytics**: Provides insights into app usage and user behavior, helping to track key metrics and improve user experience.
 
-### User authentication and account creation
-* Purpose: Facilitates user sign in and account creation.
-* Tool: Firebase Authentication, Firestore.
-* Firebase Authentication: Verify user identity and direct user to the main page of the app.
-    * Methods: Email and password.
-* Firestore: Store user credentials and relevant information to create new user account
-    * Key elements
-        * Email: User email.
-        * User name: Name of the user.
-        * Photo URL: Photo URL of the image that user uploaded.
-        * UID: User ID.
-        * Account creation time: Time of account creation.
-        * Satisfaction rating: User rating of the app.
-        * Recommendation rating: User rating on how likely they will recommend the app to their friend.
+### User Authentication and Account Creation
+- **Purpose**: To enable user sign-in and account creation.
+- **Tools**: Firebase Authentication and Firestore.
+  
+  **Firebase Authentication**:
+  - Verifies the user’s identity and redirects them to the app’s main page.
+  - Methods supported: **Email and Password** authentication.
+
+  **Firestore**:
+  - Stores key user information, such as:
+    - Email
+    - Username
+    - Profile Photo URL
+    - UID (User ID)
+    - Account creation timestamp
+    - User Satisfaction Rating
+    - User Recommendation Rating
+  - Other relevant information stored in Firestore includes:
+    - User activities (e.g., button presses, page views).
+    - Active users.
+    - User retention rate.
+    - Completion rates for key user paths (e.g., onboarding, registration).
+    - Insights into the performance of specific buttons or features.
 
 ### Firebase Analytics
-* Record user activities.
-* Record active users 
-* Record user retention rate
-* Record golden path completion rate
-* Measure buttons press in pages and provide insights. 
+Firebase Analytics collects data on app usage, user interactions, and performance, including:
+- User activities (e.g., button presses, page views).
+- Active users and retention rates.
+- Completion rates for important user flows (e.g., onboarding, registration).
+- Insights into specific button or feature performance.
 
+### Interaction with Frontend
+The backend provides the necessary data and authentication services to the frontend. For instance, when a user creates an account, the frontend sends data to Firestore, which stores the user’s credentials and profile information. Firebase Analytics tracks user behavior and interactions, providing valuable insights that can help improve the app's functionality and user experience.
+
+## Summary
+The GreenWay app’s architecture is designed for scalability, maintainability, and ease of development. The frontend, built using **FlutterFlow**, offers a modular and visually consistent UI, while the backend, powered by **Firebase**, handles user authentication, data storage, and analytics. Together, these components deliver a seamless user experience and provide valuable insights into app performance.
