@@ -8,19 +8,19 @@ Detail the structure of the Firestore database used in the app.
 **Purpose:** Description of each collection and the structure of its documents.
 
 ### Users
-* **Purpose:** This collection contains the user information for their account. Each document represents a single user.
+* **Purpose:** This collection contains the documents that represent the user information for their account. Each document represents a single user.
 * **Document ID:** This is the uid generated automatically to represent this document.
 * **Document structure:** Each document in the Users collection represents an individual user and contains fields that describe their profile and interactions in the app. A user document is structured as follows:
 
 ```
 {
-  "created_time": "October 24, 2024 at 2:59:45 PM UTC-4",  // timestamp: The time when the user was created or the document was last updated
-  "display_name": "example name",  // string: The user's display name (e.g., "John Doe")
-  "email": "example@gmail.com",  // string: The user's email address
-  "photo_url": "image path",  // string: The URL or path to the user's profile picture
-  "recommendation_rating": 7,  // number: The user's rating based on recommendations (scale could be 1-10)
-  "satisfaction_rating": 5,  // number: The user's satisfaction rating (scale could be 1-5)
-  "uid": "example UID"  // string: A unique identifier for the user, typically assigned by Firebase Authentication
+  "created_time": "October 24, 2024 at 2:59:45 PM UTC-4",  
+  "display_name": "example name", 
+  "email": "example@gmail.com",  
+  "photo_url": "image path", 
+  "recommendation_rating": 7,  
+  "satisfaction_rating": 5, 
+  "uid": "example UID" 
 }
 
 ```
@@ -28,67 +28,193 @@ Detail the structure of the Firestore database used in the app.
 ***
 
 ### goals
-* **Purpose:** This collection contains the properties of a goal created by the user.
+* **Purpose:** This collection contains documents that contains the properties of the goals created by the users.
 * **Document ID:** This is the uid generated automatically to represent this document.
 * **Document structure:** Each document in the goals collection represents an individual goal and contains fields that describe the goal's properties such as the type of goal. An example of the structure of a document in goals collection will be:
 
 ```
 {
-  "targetOutput": "Average",  // string: How much the user wants to reduce their carbon footprint/water usage compare to daily average. (e.g., "average", "Less than average")
-  "timeFrame": "Daily",  // string: Duration or timeframe to achieve the goal
-  "progress": 40,  // number: Progress towards the goal (percentage or arbitrary scale)
-  "goalType": "Carbon Footprint",  // string: The type of goal (e.g., "Carbon Footprint", "Water Usage", "Electricity Usage")
-  "user": "/users/User123",  // reference: A reference to the user document in the Users collection
-  "created": "October 24, 2024 at 2:59:45 PM UTC-4",  // timestamp: The creation timestamp of the goal document (UTC)
-  "deleted": false  // boolean: Flag to indicate if the goal is deleted (false means it's active)
+  "targetOutput": "Average",  
+  "timeFrame": "Daily", 
+  "progress": 40, 
+  "goalType": "Carbon Footprint", 
+  "user": "/users/User123",  
+  "created": "October 24, 2024 at 2:59:45 PM UTC-4", 
+  "deleted": false  
 }
 ```
 
 ***
 
 ### items
-* **Purpose:** This collection contains the relevant properties of items scanned by the users.
+* **Purpose:** This collection contains documents that store the relevant properties of items scanned by the users.
 * **Document ID:** This is the uid generated automatically to represent this document.
 * **Document structure:** Each document in the items collection represents an individual item and contains fields that describe the item's properties such as the barcode ID. An example of the structure of a document in items collection will be:
 
 ```
 {
-  "deleted": false,  // boolean: Flag indicating whether the item is deleted
-  "eco_grade": "A",  // string: The Ecoscore letter grade (e.g., "A", "B", "C")
-  "ID": "1234567890",  // string: The barcode ID of the item
-  "image": "https://example.com/images/item.jpg",  // string: The path or URL to the image representing the item
-  "item_name": "Organic Apple",  // string: The name of the scanned item
-  "nova": 1,  // number: NOVA score (1-4 scale, with 1 being unprocessed and 4 being ultra-processed)
-  "nutrition": B,  // string: Nutrition score (e.g., A-F scale)
-  "scanned_time": "2024-10-24T15:30:00Z",  // timestamp: Time when the item was scanned by the user
-  "user": "/users/User123"  // reference: A reference to the user document in the Users collection
+  "deleted": false, 
+  "eco_grade": "A",  
+  "ID": "1234567890",  
+  "image": "https://example.com/images/item.jpg",  
+  "item_name": "Organic Apple",  
+  "nova": 1, 
+  "nutrition": B,  
+  "scanned_time": "October 24, 2024 at 2:59:45 PM UTC-4",  
+  "user": "/users/User123" 
 }
 ```
+
+***
+
+### Message
+* **Purpose:** This collection contains document that have the relevant properties of the community post posted by users.
+* **Document ID:** This is the uid generated automatically to represent this document.
+* **Document structure:** Each document in the Message collection represents an individual community post. Each Message contains properties related to the community post such as the title and content of the post. An example of the structure of a document in items collection will be:
+
+```
+{
+  "chat_count": 0,
+  "content": "Reduce, reuse, and always recycle your waste, and buy products that are made from recycled materials",
+  "image": "https://example.com/path/to/image.jpg",  
+  "likes": 1,
+  "post_time": "December 12, 2024 at 11:07:40 PM UTC-5",  
+  "title": "Reduce, reuse, and always recycle your waste, and buy products that are made from recycled materials",
+  "user": "/users/12345",  
+  "views": 11
+}
+```
+
+***
+
+### post_interactions (Subcollection of Message collection)
+* **Purpose:** This collection contains document that shows user's interaction with the post, such as like status, dislike status, and others.
+* **Document ID:** This is the uid generated automatically to represent this document.
+* **Document structure:** Each document in the post_interactions collection represents user's like status, dislike status, and when they have done this interaction to a post. An example of the structure of a document in items collection will be:
+
+```
+{
+  "disliked": true,
+  "interaction_time": "December 10, 2024 at 3:40:26 PM UTC-5",
+  "liked": false,
+  "user": "/users/123"
+}
+```
+
+***
+
+### actions
+* **Purpose:** This collection contains documents that have the relevant properties of the actions users has done to reduce their environmental impact. 
+* **Document ID:** This is the uid generated automatically to represent this document.
+* **Document structure:** Each document in the actions collection represents an individual action. Each document contains properties related to the action the user has done to reduce their environmental impacts, such as the action and the date the action is done. An example of the structure of a document in items collection will be:
+
+```
+{
+  "action": "Use Public Transportation",  
+  "date": "December 8, 2024 at 12:00:00 AM UTC-5",
+  "goal": "/goals/12345",  
+  "progress": 8,  
+  "user": "/users/67890" 
+}
+```
+
+***
+
+### comments
+* **Purpose:** This collection contains documents that have the relevant properties of the comments users has posted to the post (Message document).
+* **Document ID:** This is the uid generated automatically to represent this document.
+* **Document structure:** Each document in the document collection represents an individual comments posted to post. It contains two sub collections: secondary_comments and commentInteractions. Each comment document contains properties such as posted time and content. An example of the structure of the documents in the collection will be:
+
+```
+{
+  "content": "Hello!", 
+  "post": "/Message/12345",  
+  "time": "December 12, 2024 at 9:31:57 PM UTC-5",
+  "user": "/users/67890" 
+}
+```
+
+***
+
+### secondary_comments (Subcollection of the comments collection)
+* **Purpose:** This collection contains documents that have the relevant properties of the sub comments users has posted to the comment (comments document).
+* **Document ID:** This is the uid generated automatically to represent this document.
+* **Document structure:** Each document in the document collection represents an individual sub comment posted to a comment. Each comment document contains properties such as posted time and content. An example of the structure of the documents in the collection will be:
+
+```
+{
+  "content": "please work",  
+  "time": "December 9, 2024 at 8:59:15 AM UTC-5",  
+  "user": "/users/123" 
+}
+```
+
+***
+
+### commentInteractions (Subcollection of the comments collection)
+* **Purpose:** This collection contains documents that have the relevant properties of the user's interactions with the comment, such as like status to the comment (comments document).
+* **Document ID:** This is the uid generated automatically to represent this document.
+* **Document structure:** Each document in the document collection represents a user interaction with the comment (comments document). The properties of the document includes properties such as the user's like status to the comment. An example of the structure of the documents in the collection will be:
+```
+{
+  "liked": true,  
+  "time": "December 7, 2024 at 2:45:27 PM UTC-5", 
+  "user": "/users/123"  
+}
+```
+
+***
+
+### favorites
+* **Purpose:** This collection contains documents that represents the posts the user has favorited. 
+* **Document ID:** This is the uid generated automatically to represent this document.
+* **Document structure:** Each document in the document collection represents post a user has marked as favorite. It includes properties such as the user document reference and the post document reference. An example of the structure of the documents in the collection will be:
+```
+{
+  "postID": "/Message/123",  
+  "userID": "/users/123"  
+}
+```
+
+***
+
+### tipsAndTricks
+* **Purpose:** This collection contains documents that represents tips to reduce environmental impacts.
+* **Document ID:** This is the uid generated automatically to represent this document.
+* **Document structure:** Each document in the document collection represents a tip for reducing user's environmental impacts. It is used to provide tips to the cloud function that retrieve information for tips. Each document contains properties of category and text (tip). An example of the structure of the document in this collection will be:
+```
+{
+  "category": "Energy",
+  "text": "Carpool with friends to school to save money and energy!"
+}
+```
+
+***
 
 ## Fields and Data Types
 
 ### Users
 
 * **Document fields details**
-  * **created_time (DateTime):** Time the user registers the account.
-  * **display_name (String):** Name of the user.
-  * **email (String):** The email address of the user.
-  * **photo_url (Image Path):** The image path of the profile picture that user has uploaded.
-  * **recommendation_rating (Integer):** User rating on how likely they will recommend the app to their friend.
-  * **satisfication_rating (Integer):** User rating on the app.
-  * **uid (String):** The user ID of the user account generated by Firestore.
+  * **created_time (timestamp):** Time the user registers the account.
+  * **display_name (string):** Name of the user.
+  * **email (string):** The email address of the user.
+  * **photo_url (string):** The image path of the profile picture that user has uploaded.
+  * **recommendation_rating (integer):** User rating on how likely they will recommend the app to their friend.
+  * **satisfication_rating (integer):** User rating on the app.
+  * **uid (string):** The user ID of the user account generated by Firestore.
 
 ***
 
 ### goals
 
 * **Document fields details**
-  * **created (DateTime):** the time this goal is created.
-  * **deleted (Boolean):** if the goal is deleted or not.
-  * **goalType (String):** The type of user's goal, can be water or carbon.
-  * **progress (Integer):** user's progress on this goal.
-  * **targetOutput (String):** How intense is the goal on reducing carbon footprint or water usage.
-  * **timeFrame (String):** The timeframe of this goal, can be daily, weekly, and monthly.
+  * **created (timestamp):** the time this goal is created.
+  * **deleted (boolean):** if the goal is deleted or not.
+  * **goalType (string):** The type of user's goal, can be water or carbon.
+  * **progress (integer):** user's progress on this goal.
+  * **targetOutput (string):** How intense is the goal on reducing carbon footprint or water usage.
+  * **timeFrame (string):** The timeframe of this goal, can be daily, weekly, and monthly.
   * **user (Doc Reference (users)):** This field points to the user document of the user that created this goal in the users collection.
 
 ***
@@ -96,21 +222,100 @@ Detail the structure of the Firestore database used in the app.
 ### items
 
 * **Document fields details**
-  * **deleted (Boolean):** if the item is deleted by the user.
-  * **eco_grade (String):** the letter grade of the item's Ecoscore.
-  * **ID (String):** The barcode ID of this item.
-  * **image (Image Path):** the path to the image that represents the scanned item.
-  * **item_name (String):** the name of the item.
-  * **nova (Integer):** The NOVA score of the scanned item.
-  * **nutrition (Integer):** The nutrition score of the scanned item.
-  * **scanned_time (DateTime):** the time the item was scanned by the user.
+  * **deleted (boolean):** if the item is deleted by the user.
+  * **eco_grade (string):** the letter grade of the item's Ecoscore.
+  * **ID (string):** The barcode ID of this item.
+  * **image (string):** the path to the image that represents the scanned item.
+  * **item_name (string):** the name of the item.
+  * **nova (integer):** The NOVA score of the scanned item.
+  * **nutrition (integer):** The nutrition score of the scanned item.
+  * **scanned_time (timestamp):** the time the item was scanned by the user.
   * **user (Doc Reference (users)):** this field points to the user document of the user that created scanned this item in the users collection.
+
+***
+
+### Message
+
+* **Document Fields Details:**
+    * **chat_count (integer):** The number of comments or chats associated with this post.
+    * **content (string):** The full content of the post. 
+    * **image (string):** The URL or path to the image associated with the post. It could be an image that complements the content (e.g., "https://example.com/path/to/image.jpg").
+    * **likes (integer):** The number of likes the post has received. 
+    * **post_time (string):** The timestamp when the post was published.
+    * **title (string):** The title of the post. This is the main heading or title associated with the content.
+    * **user (Doc Reference (users)):** A document reference to the user who created the post. It links to a document in the Users collection. 
+    * **views (integer):** The number of views the post has received. 
+
+***
+
+### post_interactions
+
+* **Document Fields Details:**
+    * **disliked (boolean):** User's dislike status to the post.
+    * **interaction_time (timestamp):** The timestamp of when the interaction was made.
+    * **liked (boolean):** User's like status to the post.
+    * **user (Doc Reference (users)):** A document reference to the user who created the post. It links to a document in the Users collection. 
+
+***
+
+### actions
+
+* **Document Fields Details:**
+    * **action (string):** The action the user has completed.
+    * **date (timestamp):** The timestamp of when the action was completed.
+    * **goal (Doc Reference (goals)):** Document reference that points to the goal document that this action is accounted to.
+    * **progress (integer):** Integer representing the progress added to the goal.
+    * **user (Doc Reference (users)):** Document reference that points to the user document that the action belonged to.
+
+***
+
+### comments
+
+* **Document Fields Details:**
+    * **content (String):** String representing the content of the comment.
+    * **post (Doc Reference (Message)):** Document reference that points to the Message document that this comment is posted in.
+    * **time (timestamp):** Time the user posted the comment.
+    * **liked (boolean):** If the comment is liked.
+    * **likes (integer):** Amount of likes of this comment.
+
+***
+
+### secondary_comments
+
+* **Document Fields Details:**
+    * **content (String):** String representing the content of the comment.
+    * **user (Doc Reference (users)):** Document reference that points to the user document that represent the user that posted this sub comment.
+    * **time (timestamp):** Time the user posted the comment.
+
+***
+
+### favorites
+
+* **Document Fields Details:**
+    * **userID (Doc Reference (users)):** Document reference that points to the user document that represent the user that marked the post as favorite.
+    * **postID (Doc Reference (Message)):** Document reference that points to the Message document that represent the post that the user that marked the post as favorite.
+
+***
+
+### tipsAndTricks
+
+* **Document Fields Details:**
+    * **Category (string):** Category of the tip.
+    * **text (string):** Content of the tip.
 
 ***
 
 ### Relationship between each collections
 * The `user` field within the goals document is a reference to a user document within the users collection. It points to the user document that sets this goal.
 * The `user` field within the items document is a reference to a user document within the users collection. It points to the user document that scanned this item.
+* `postInteractions` and `secondary_comments` are subcollections of the comments collection.
+* The `user` field within the Message document is a reference to a user document within the users collection. It points to the user document that posted the post.
+* The `user` field within the actions document is a reference to a user document within the users collection. It points to the user document that completed the action.
+* The `goal` field within the actions document is a reference to a goal document within the goals collection. It points to the goal document that the action is completed for.
+* The `post` field within the comment document is a reference to a Message document within the Message collection. It points to the Message document contains the comment.
+* The `user` field within the comment document is a reference to a user document within the users collection. It points to the user document that posted the comment.
+
+
 
 ## JSON Schema
 This section displays the JSON schema of the documents within the Firestore following the 305Soft standard JSON schema format.
@@ -255,5 +460,227 @@ This section displays the JSON schema of the documents within the Firestore foll
     }
   },
   "required": ["deleted", "eco_grade", "image", "item_name", "nova", "nutrition", "scanned_time", "user"]
+}
+```
+
+### Message:
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "chat_count": {
+      "type": "integer",
+      "description": "The number of chat messages related to the post"
+    },
+    "content": {
+      "type": "string",
+      "description": "Content of the post"
+    },
+    "image": {
+      "type": "string",
+      "description": "URL of the image associated with the post"
+    },
+    "likes": {
+      "type": "integer",
+      "description": "The number of likes the post has received"
+    },
+    "post_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the post was created"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title of the post"
+    },
+    "user": {
+      "type": "string",
+      "description": "Reference to the user document"
+    },
+    "views": {
+      "type": "integer",
+      "description": "Number of views the post has received"
+    }
+  },
+  "required": [
+    "chat_count",
+    "content",
+    "image",
+    "likes",
+    "post_time",
+    "title",
+    "user",
+    "views"
+  ]
+}
+```
+
+### post_interactions
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "disliked": {
+      "type": "boolean",
+      "description": "Indicates whether the post was disliked"
+    },
+    "interaction_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the user interacted with the post"
+    },
+    "liked": {
+      "type": "boolean",
+      "description": "Indicates whether the post was liked"
+    },
+    "user": {
+      "type": "string",
+      "description": "Reference to the user document"
+    }
+  },
+  "required": [
+    "disliked",
+    "interaction_time",
+    "liked",
+    "user"
+  ]
+}
+```
+
+### actions
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "description": "Description of the action to be taken"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the action was recorded"
+    },
+    "goal": {
+      "type": "string",
+      "description": "Reference to the goal document"
+    },
+    "progress": {
+      "type": "integer",
+      "description": "The progress made towards the goal"
+    },
+    "user": {
+      "type": "string",
+      "description": "Reference to the user document"
+    }
+  },
+  "required": [
+    "action",
+    "date",
+    "goal",
+    "progress",
+    "user"
+  ]
+}
+```
+
+### comments
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "string",
+      "description": "The content of the comment"
+    },
+    "likes": {
+      "type": "integer",
+      "description": "Number of likes the comment has received"
+    },
+    "post": {
+      "type": "string",
+      "description": "Reference to the related post (Message) document"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the comment was created"
+    },
+    "user": {
+      "type": "string",
+      "description": "Reference to the user who made the comment"
+    }
+  },
+  "required": ["content", "likes", "post", "time", "user"]
+}
+```
+
+### secondary_comments
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "commentID": {
+      "type": "string",
+      "description": "Reference to the parent comment"
+    },
+    "content": {
+      "type": "string",
+      "description": "The content of the secondary comment"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the secondary comment was created"
+    },
+    "user": {
+      "type": "string",
+      "description": "Reference to the user who made the secondary comment"
+    }
+  },
+  "required": ["commentID", "content", "time", "user"]
+}
+```
+
+### favorites
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "postID": {
+      "type": "string",
+      "description": "Reference to the post (Message) that is favorited"
+    },
+    "userID": {
+      "type": "string",
+      "description": "Reference to the user who favorited the post"
+    }
+  },
+  "required": ["postID", "userID"]
+}
+```
+
+### tipsAndTricks
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "description": "Category of the tip (e.g., 'Energy')"
+    },
+    "text": {
+      "type": "string",
+      "description": "The tip or trick description"
+    }
+  },
+  "required": ["category", "text"]
 }
 ```
