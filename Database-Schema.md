@@ -2,7 +2,7 @@
 Detail the structure of the Firestore database used in the app.
 
 ## Database Diagram
-![database](https://github.com/user-attachments/assets/81c96b9c-dd3b-4a8f-825c-ecff9957c178)
+![database diagram](https://github.com/user-attachments/assets/81c96b9c-dd3b-4a8f-825c-ecff9957c178)
 
 
 ## Collections and Documents
