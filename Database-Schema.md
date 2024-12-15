@@ -2,6 +2,7 @@
 Detail the structure of the Firestore database used in the app.
 
 ## Database Diagram
+![database](https://github.com/user-attachments/assets/81c96b9c-dd3b-4a8f-825c-ecff9957c178)
 
 
 ## Collections and Documents
@@ -143,7 +144,8 @@ Detail the structure of the Firestore database used in the app.
 
 ```
 {
-  "content": "please work",  
+  "commentID": "/comments/123",
+  "content": "hello",  
   "time": "December 9, 2024 at 8:59:15 AM UTC-5",  
   "user": "/users/123" 
 }
@@ -272,7 +274,7 @@ Detail the structure of the Firestore database used in the app.
 ### comments
 
 * **Document Fields Details:**
-    * **content (String):** String representing the content of the comment.
+    * **content (string):** String representing the content of the comment.
     * **post (Doc Reference (Message)):** Document reference that points to the Message document that this comment is posted in.
     * **time (timestamp):** Time the user posted the comment.
     * **liked (boolean):** If the comment is liked.
@@ -283,9 +285,19 @@ Detail the structure of the Firestore database used in the app.
 ### secondary_comments
 
 * **Document Fields Details:**
-    * **content (String):** String representing the content of the comment.
+    * **commentID (Doc Reference (comments)):** Document reference pointing to the comment that this sub comment is posted to.
+    * **content (string):** String representing the content of the comment.
     * **user (Doc Reference (users)):** Document reference that points to the user document that represent the user that posted this sub comment.
     * **time (timestamp):** Time the user posted the comment.
+
+***
+
+### commentInteractions 
+
+* **Document Fields Details:**
+    * **liked (boolean):** If the user has liked the comment.
+    * **time (timestamp):** Time the user liked the comment.
+    * **user (Doc Reference (users)):** Document reference that points to the user document that represent the user that liked the comment.
 
 ***
 
@@ -306,14 +318,17 @@ Detail the structure of the Firestore database used in the app.
 ***
 
 ### Relationship between each collections
-* The `user` field within the goals document is a reference to a user document within the users collection. It points to the user document that sets this goal.
-* The `user` field within the items document is a reference to a user document within the users collection. It points to the user document that scanned this item.
-* `postInteractions` and `secondary_comments` are subcollections of the comments collection.
-* The `user` field within the Message document is a reference to a user document within the users collection. It points to the user document that posted the post.
-* The `user` field within the actions document is a reference to a user document within the users collection. It points to the user document that completed the action.
-* The `goal` field within the actions document is a reference to a goal document within the goals collection. It points to the goal document that the action is completed for.
-* The `post` field within the comment document is a reference to a Message document within the Message collection. It points to the Message document contains the comment.
-* The `user` field within the comment document is a reference to a user document within the users collection. It points to the user document that posted the comment.
+* The `user` field of `items`, `Message`, `comments`, `secondary_comments`, `post_interactions`, `goals`, `actions`, `favorites`, `commentInteractions` collection documents are all a reference to the user documents. 
+
+* The `goal` field in the documents within the actions collections is a reference to the document in goals collection. 
+
+* The `postID` and `post` field in the `favorites` and `comments` documents are a reference to the Message collection document.
+
+* The `commentID` field within the secondary_comments collection documents are a reference to the comments document.
+
+* `secondary_comments` and `commentInteractions` are a subcollection of the comments collection.
+
+* `post_interactions` collection is a subcollection of the Message collection.
 
 
 
@@ -644,6 +659,30 @@ This section displays the JSON schema of the documents within the Firestore foll
     }
   },
   "required": ["commentID", "content", "time", "user"]
+}
+```
+
+### commentInteractions
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "liked": {
+      "type": "boolean"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The timestamp when the record was created, in ISO 8601 format (UTC)."
+    },
+    "user": {
+      "type": "string",
+      "description": "A reference to the user document in Firestore, identified by the document path."
+    }
+  },
+  "required": ["liked", "time", "user"],
+  "additionalProperties": false
 }
 ```
 
