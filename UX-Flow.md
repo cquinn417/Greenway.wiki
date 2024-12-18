@@ -6,6 +6,7 @@ The purpose of the UX Flow section in developer documentation is to provide a cl
 Displaying the layout of the different app screens within GreenWay. 
 
 ![GreenWay](https://github.com/user-attachments/assets/b94cecb5-3946-40a4-b526-9175f388aaae)
+
 ![Scanner](https://github.com/user-attachments/assets/101c9215-a833-4a92-ab3d-ac3f773f82d7)
 
 
@@ -75,7 +76,7 @@ The app screen flow visualizes the navigation between screens in response to use
 - **Main Flow:** After logging in, users are directed to the onboarding screen (if first-time users), followed by a survey for user experience on the app, goal-setting, and the main dashboard for tracking sustainability.
 - **Key Interactions:** Users can log actions, track progress, and engage with the community.
 
-![app flow](https://github.com/user-attachments/assets/675de719-2d95-49f3-a611-635370f5dfe3)
+![app screen flow](https://github.com/user-attachments/assets/2607b8f5-46f5-4b4c-9365-ce5453038d9b)
 
 
 
