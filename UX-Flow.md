@@ -5,6 +5,12 @@ The purpose of the UX Flow section in developer documentation is to provide a cl
 ## Wireframes
 Displaying the layout of the different app screens within GreenWay. 
 
+![GreenWay](https://github.com/user-attachments/assets/b94cecb5-3946-40a4-b526-9175f388aaae)
+![Scanner](https://github.com/user-attachments/assets/101c9215-a833-4a92-ab3d-ac3f773f82d7)
+
+
+## App screens
+
 ### Sign up screen:
 ![Sign up page](https://github.com/user-attachments/assets/a58c3b83-a971-4d2c-85f7-779e86a6c780)
 
